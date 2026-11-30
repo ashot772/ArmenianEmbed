@@ -26,3 +26,11 @@ outputs/logs/*
 # IDE / OS
 .vscode/
 .DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
