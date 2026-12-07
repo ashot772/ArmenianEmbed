@@ -2,7 +2,7 @@
 [project]
 name = "armenianembed"
 version = "0.1.0"
-description = "Improving semantic retrieval for Armenian using contrastive learning"
+description = "An Armenian text embedding model for semantic retrieval using contrastive learning"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -11,14 +11,8 @@ dependencies = [
     "pandas",
     "transformers",
     "sentence-transformers",
-    "datasets",
-    "accelerate",
     "scikit-learn",
-    "matplotlib",
     "tqdm",
-    "pyyaml",
-    "jupyter",
-    "ipykernel",
 ]
 
 [build-system]
@@ -31,4 +25,10 @@ packages = ["src/armenianembed"]
 [dependency-groups]
 dev = [
     "modal>=1.7.0",
+    "datasets",
+    "accelerate",
+    "matplotlib",
+    "pyyaml",
+    "jupyter",
+    "ipykernel",
 ]

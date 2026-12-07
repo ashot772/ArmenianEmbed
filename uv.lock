@@ -324,15 +324,9 @@ name = "armenianembed"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "accelerate" },
-    { name = "datasets" },
-    { name = "ipykernel" },
-    { name = "jupyter" },
-    { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
-    { name = "pyyaml" },
     { name = "scikit-learn" },
     { name = "sentence-transformers" },
     { name = "torch" },
@@ -342,19 +336,19 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "modal" },
-]
-
-[package.metadata]
-requires-dist = [
     { name = "accelerate" },
     { name = "datasets" },
     { name = "ipykernel" },
     { name = "jupyter" },
     { name = "matplotlib" },
+    { name = "modal" },
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
     { name = "numpy" },
     { name = "pandas" },
-    { name = "pyyaml" },
     { name = "scikit-learn" },
     { name = "sentence-transformers" },
     { name = "torch" },
@@ -363,7 +357,15 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "modal", specifier = ">=1.7.0" }]
+dev = [
+    { name = "accelerate" },
+    { name = "datasets" },
+    { name = "ipykernel" },
+    { name = "jupyter" },
+    { name = "matplotlib" },
+    { name = "modal", specifier = ">=1.7.0" },
+    { name = "pyyaml" },
+]
 
 [[package]]
 name = "arrow"

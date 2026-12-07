@@ -1,36 +1,44 @@
+
 # Python
 __pycache__/
 *.py[cod]
+*.so
 .venv/
 venv/
 .env
+.python-version
 
 # Jupyter
 .ipynb_checkpoints/
 
 # Datasets
-data/raw/*
-data/interim/*
-data/processed/*
-data/evaluation/*
+data/raw/
+data/interim/
+data/processed/
+data/evaluation/
 
-# Model checkpoints
-checkpoints/*
-final_model/*
+# Model artifacts
+checkpoints/
+final_model/
+outputs/
 
-# Outputs
-outputs/metrics/*
-outputs/plots/*
-outputs/logs/*
+# Experiment artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
 
 # IDE / OS
 .vscode/
+.idea/
 .DS_Store
 
-# Python
-.venv/
-__pycache__/
-*.py[cod]
+# Logs
+*.log
 
-# Jupyter
-.ipynb_checkpoints/
+# Build
+dist/
+build/
+*.egg-info/
+
