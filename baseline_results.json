@@ -1,0 +1,17 @@
+{
+    "model": "intfloat/multilingual-e5-base",
+    "evaluation_samples": 10887,
+    "candidate_passages": 10887,
+    "Armenian": {
+        "Recall@1": 0.17011114172866723,
+        "Recall@5": 0.27078166620740335,
+        "MRR": 0.22049478338786951,
+        "nDCG@10": 0.23686186972201298
+    },
+    "Transliteration": {
+        "Recall@1": 0.013594194911362175,
+        "Recall@5": 0.028106916505924496,
+        "MRR": 0.02226018643972716,
+        "nDCG@10": 0.023296223270235845
+    }
+}
