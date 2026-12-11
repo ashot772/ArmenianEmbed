@@ -13,6 +13,7 @@ dependencies = [
     "sentence-transformers",
     "scikit-learn",
     "tqdm",
+    "pymupdf>=2.2",
 ]
 
 [build-system]

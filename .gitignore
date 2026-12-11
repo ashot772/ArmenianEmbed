@@ -11,11 +11,31 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Datasets
-data/raw/
-data/interim/
-data/processed/
-data/evaluation/
+# Data
+data/*
+!data/tax_code/
+
+data/tax_code/*
+!data/tax_code/processed/
+
+data/tax_code/processed/*
+!data/tax_code/processed/*.jsonl
+
+# Ignore raw source and embeddings
+data/tax_code/raw/
+data/tax_code/embeddings*/
+data/tax_code/embeddings_backup*/
+
+# Ignore notebook temporary data
+notebooks/data/
+
+# Ignore raw source and embeddings explicitly
+data/tax_code/raw/
+data/tax_code/embeddings*/
+data/tax_code/embeddings_backup*/
+
+# Ignore notebook temporary data
+notebooks/data/
 
 # Model artifacts
 checkpoints/
@@ -41,4 +61,3 @@ outputs/
 dist/
 build/
 *.egg-info/
-
