@@ -111,6 +111,7 @@ def evaluate():
                     )
                 )
             ),
+            "per_query_ranks": ranks.tolist(),
         }
 
     def evaluate_model(model_name, model_path):
@@ -185,7 +186,7 @@ def evaluate():
         FINETUNED_MODEL,
     )
 
-    results = {
+    detailed_results = {
         "evaluation_samples": len(df),
         "candidate_passages": len(passages),
         "max_seq_length": 256,
@@ -193,21 +194,52 @@ def evaluate():
         "armenian_embed": finetuned_results,
     }
 
+    # Create a compact version without per-query ranks.
+    summary_results = {
+        "evaluation_samples": len(df),
+        "candidate_passages": len(passages),
+        "max_seq_length": 256,
+        "baseline": {
+            query_type: {
+                key: value
+                for key, value in metrics.items()
+                if key != "per_query_ranks"
+            }
+            for query_type, metrics in baseline_results.items()
+        },
+        "armenian_embed": {
+            query_type: {
+                key: value
+                for key, value in metrics.items()
+                if key != "per_query_ranks"
+            }
+            for query_type, metrics in finetuned_results.items()
+        },
+    }
+
     print("\n" + "=" * 50)
     print("FINAL COMPARISON")
     print("=" * 50)
-    print(json.dumps(results, indent=4))
+    print(json.dumps(summary_results, indent=4))
 
-    output_path = Path("/data/comparison_results.json")
+    output_dir = Path("/data/evaluation")
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(output_path, "w") as f:
-        json.dump(results, f, indent=4)
+    detailed_path = output_dir / "detailed_comparison_results.json"
+    summary_path = output_dir / "comparison_results.json"
+
+    with open(detailed_path, "w", encoding="utf-8") as f:
+        json.dump(detailed_results, f, indent=2, ensure_ascii=False)
+
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(summary_results, f, indent=2, ensure_ascii=False)
 
     data_volume.commit()
 
-    print("\nResults saved:", output_path)
+    print("\nDetailed results saved:", detailed_path)
+    print("Summary results saved:", summary_path)
 
-    return results
+    return summary_results
 
 
 @app.local_entrypoint()
